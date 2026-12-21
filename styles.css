@@ -1,0 +1,24 @@
+/* Styles for YT Queue Chapters */
+.ytqc-row-queue-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--yt-spec-text-primary, #0f0f0f);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+ytd-macro-markers-list-item-renderer:hover .ytqc-row-queue-btn,
+.ytqc-row-queue-btn:focus-visible {
+    opacity: 1;
+}
+
+.ytqc-row-queue-btn:hover {
+    background: var(--yt-spec-10-percent-layer, rgba(0, 0, 0, 0.08));
+}

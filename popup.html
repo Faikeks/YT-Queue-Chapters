@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Queue Chapters</title>
+  <style>
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .active-box {
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: #1f2937;
+      font-size: 12px;
+    }
+
+    .queue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #1a1a1a;
+      font-size: 12px;
+      cursor: grab;
+      border: 1px solid transparent;
+    }
+
+    .queue-item.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .queue-item.drag-over {
+      border-color: #3ea6ff;
+      background: #222933;
+    }
+
+    .drag-handle {
+      flex-shrink: 0;
+      color: #666;
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .queue-time {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      color: #3ea6ff;
+      background: rgba(62, 166, 255, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .queue-title {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    button {
+      border: none;
+      border-radius: 4px;
+      background: #272727;
+      color: #f1f1f1;
+      cursor: pointer;
+      padding: 3px 6px;
+      font-size: 11px;
+    }
+
+    button:hover:not(:disabled) {
+      background: #3f3f3f;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .empty {
+      color: #aaa;
+      font-size: 12px;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>YT Queue Chapters</h1>
+  <div id="active-chapter" class="active-box" hidden></div>
+  <p id="status" class="empty">Loading...</p>
+  <ul id="queue-list" class="queue-list"></ul>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
